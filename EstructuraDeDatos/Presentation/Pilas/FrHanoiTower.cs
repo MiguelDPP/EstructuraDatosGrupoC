@@ -29,6 +29,16 @@ namespace EstructuraDeDatos.Presentation.Pilas
             _pila3 = new Pila<Disk>();
         }
 
+        private void CheckGame()
+        {
+            if (_pila3.Count == _cantidadDiscos)
+            {
+                MessageBox.Show($"Ganaste!! Realizaste {quantity} Movimientos");
+                quantity = 0;
+                ReiniciarPilas();
+            }
+        }
+
         private void FrHanoiTower_SizeChanged(object sender, EventArgs e)
         {
             Tool.resizeWitdhControls(this, lbTitle, 20);
@@ -40,6 +50,9 @@ namespace EstructuraDeDatos.Presentation.Pilas
             Tool.resizeHeightControls(panelPilas, panelPila3, 20);
 
             resizeHorizontalControls(panelPilas, 20);
+
+            SetSize();
+            Refresh();
         }
 
         //Mirar si lo agrego al tool o lo dejo aqui
@@ -105,6 +118,14 @@ namespace EstructuraDeDatos.Presentation.Pilas
             }
         }
 
+        private void Refresh()
+        {
+            ActualizarDiscos(panelPila1, _pila1);
+            ActualizarDiscos(panelPila2, _pila2);
+            ActualizarDiscos(panelPila3, _pila3);
+            lbMovements.Text = $"Cantidad de movimientos {quantity}";
+        }
+
         private void ReiniciarPilas()
         {
             _pila1.Clear();
@@ -127,9 +148,7 @@ namespace EstructuraDeDatos.Presentation.Pilas
             }
 
             SetSize();
-            ActualizarDiscos(panelPila1, _pila1);
-            ActualizarDiscos(panelPila2, _pila2);
-            ActualizarDiscos(panelPila3, _pila3);
+            Refresh();
         }
 
         private void btnReboot_Click(object sender, EventArgs e)
@@ -176,11 +195,10 @@ namespace EstructuraDeDatos.Presentation.Pilas
                 {
                     Disk disco = _origen.Pop();
                     destino.Push(disco);
-                    ActualizarDiscos(panelPila1, _pila1);
-                    ActualizarDiscos(panelPila2, _pila2);
-                    ActualizarDiscos(panelPila3, _pila3);
-
+                    quantity++;
+                    Refresh();
                     _origen = null;
+                    CheckGame();
                 } else
                 {
                     MessageBox.Show("Error de moviemiento");

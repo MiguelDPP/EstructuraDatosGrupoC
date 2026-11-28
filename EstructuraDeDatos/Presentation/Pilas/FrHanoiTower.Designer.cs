@@ -53,9 +53,9 @@
             // panelPilas
             // 
             panelPilas.BackColor = SystemColors.Control;
-            panelPilas.Controls.Add(panelPila3);
-            panelPilas.Controls.Add(panelPila2);
             panelPilas.Controls.Add(panelPila1);
+            panelPilas.Controls.Add(panelPila2);
+            panelPilas.Controls.Add(panelPila3);
             panelPilas.Location = new Point(23, 105);
             panelPilas.Margin = new Padding(3, 4, 3, 4);
             panelPilas.Name = "panelPilas";

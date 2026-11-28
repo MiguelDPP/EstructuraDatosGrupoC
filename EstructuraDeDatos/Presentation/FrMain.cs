@@ -1,4 +1,5 @@
-﻿using EstructuraDeDatos.Presentation.Pilas;
+﻿using EstructuraDeDatos.Presentation.Cola;
+using EstructuraDeDatos.Presentation.Pilas;
 using EstructuraDeDatos.Tools;
 using System;
 using System.Collections.Generic;
@@ -38,6 +39,11 @@ namespace EstructuraDeDatos.Presentation
         private void torreDeHanoiToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Tool.OpenForm<FrHanoiTower>(this);
+        }
+
+        private void colasToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Tool.OpenForm<Frcola>(this);
         }
     }
 }
