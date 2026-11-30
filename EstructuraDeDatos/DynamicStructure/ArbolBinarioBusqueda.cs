@@ -123,9 +123,9 @@ namespace EstructuraDeDatos.DynamicStructure
             Console.Write(current.Data); // Raiz
         }
 
-        public List<int> PorNivel()
+        public Lista<int> PorNivel()
         {
-            List<int> elements = new List<int>();
+            Lista<int> elements = new Lista<int>();
             if (!IsEmpty)
             {
                 Cola<NodeArbol> queue = new Cola<NodeArbol>();
