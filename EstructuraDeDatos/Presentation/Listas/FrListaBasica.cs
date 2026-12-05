@@ -13,11 +13,13 @@ namespace EstructuraDeDatos.Presentation
 {
     public partial class FrListaBasica : Form
     {
-        private Lista<string> numeros;
+        private ArbolBinarioBusqueda<Estudiante> numeros;
         public FrListaBasica()
         {
             InitializeComponent();
-            numeros = new Lista<string>();
+            numeros = new ArbolBinarioBusqueda<Estudiante>((Estudiante a, Estudiante b) => {
+            return a.CompareTo(b);
+            });
         }
 
         public long validateNumber(Control control)
@@ -43,7 +45,7 @@ namespace EstructuraDeDatos.Presentation
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-            numeros.Add(txtNumero.Text);
+            numeros.Insert(txtNumero.Text);
             SetListBoxNumeros();
             txtNumero.Text = "";
             //long number = validateNumber(txtNumero);
@@ -58,7 +60,9 @@ namespace EstructuraDeDatos.Presentation
         public void SetListBoxNumeros()
         {
             listBoxNumeros.Items.Clear();
-            foreach(string nombre in numeros)
+            Lista<string> lis = numeros.PreOrder();
+
+            foreach(string nombre in lis)
             {
                 listBoxNumeros.Items.Add(nombre);
             }
@@ -75,7 +79,7 @@ namespace EstructuraDeDatos.Presentation
 
             if (position >= 0 && position < numeros.Count)
             {
-                numeros.Delete((int)position);
+                //numeros.Delete((int)position);
 
                 listBoxNumeros.Items.RemoveAt((int)position);
             }

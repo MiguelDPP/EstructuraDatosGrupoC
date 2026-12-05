@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace EstructuraDeDatos.Domain
 {
-    internal class Estudiante: Persona, IFactory<Estudiante>, ISerialize<Estudiante>
+    internal class Estudiante: Persona, IFactory<Estudiante>, ISerialize<Estudiante>, IComparable<Estudiante>
     {
         public int Semestre { get; set; }
         public string Programa { get; set; }
@@ -64,5 +64,9 @@ namespace EstructuraDeDatos.Domain
             return base.ToString() + $",Semestre: {Semestre},Programa: {Programa}".Replace(',','\n');
         }
 
+        public int CompareTo(Estudiante? other)
+        {
+            return this.Id.CompareTo(other.Id);
+        }
     }
 }

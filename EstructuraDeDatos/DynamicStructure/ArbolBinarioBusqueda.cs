@@ -9,14 +9,14 @@ namespace EstructuraDeDatos.DynamicStructure
      * de PostOrden y PreOrden
      * 
     */
-    public class NodeArbol
+    public class NodeArbol<T>
     {
-        public int Data {  get; set; }
-        public NodeArbol? Left { get; set; }
+        public T Data {  get; set; }
+        public NodeArbol<T>? Left { get; set; }
 
-        public NodeArbol? Right { get; set; }
+        public NodeArbol<T>? Right { get; set; }
 
-        public NodeArbol(int data)
+        public NodeArbol(T data)
         {
             Data = data;
         }
@@ -29,38 +29,39 @@ namespace EstructuraDeDatos.DynamicStructure
      * 
      */
 
-    public class ArbolBinarioBusqueda : IEnumerable<int>
+    public class ArbolBinarioBusqueda<T> : IEnumerable<T> 
     {
-        private NodeArbol? Root {  get; set; }
+        private NodeArbol<T>? Root {  get; set; }
         public int Count { get; private set; }
         public bool IsEmpty => Root == null;
 
-        //public Comparison<int> _comparation;
+        public Comparison<T> _comparation;
 
-        public ArbolBinarioBusqueda(/* Comparison<int> comparation*/)
+        public ArbolBinarioBusqueda(Comparison<T> comparation)
         {
-            // _comparation = comparation;
+            _comparation = comparation;
             Count = 0;
         }
 
-        public bool Search(int data)
+        public bool Search(T data)
         {
             return SearchRecursive(Root, data);
         }
 
-        private bool SearchRecursive(NodeArbol? current, int data)
+        private bool SearchRecursive(NodeArbol<T>? current, T data)
         {
             if (current == null)
             {
                 return false;
             }
 
-            if (current.Data == data)
+            int comparar = _comparation(data, current.Data);
+            if (comparar == 0)
             {
                 return true;
             }
 
-            if (data < current.Data)
+            if (comparar < 0)
             {
                 return SearchRecursive(current.Left, data);
             }
@@ -68,21 +69,21 @@ namespace EstructuraDeDatos.DynamicStructure
             return SearchRecursive(current.Right, data);
         }
 
-        public void Insert(int data)
+        public void Insert(T data)
         {
             Root = InsertRecursive(Root, data);
             Count++;
         }
 
-        private NodeArbol? InsertRecursive(NodeArbol? current, int data)
+        private NodeArbol<T>? InsertRecursive(NodeArbol<T>? current, T data)
         {
             if (current == null)
             {
-                NodeArbol nodeArbol = new NodeArbol(data);
+                NodeArbol<T> nodeArbol = new NodeArbol<T>(data);
                 return nodeArbol;
             }
-
-            if (data <= current.Data)
+            int com = _comparation(data, current.Data);
+            if (com <= 0)
             {
                 current.Left =  InsertRecursive(current.Left, data);
             } else
@@ -92,13 +93,13 @@ namespace EstructuraDeDatos.DynamicStructure
 
             return current;
         }
-        public List<int> PreOrder()
+        public Lista<T> PreOrder()
         {
-            List<int> elements = new List<int>();
+            Lista<T> elements = new Lista<T>();
             PreOrderRecursive(Root, elements);
             return elements;
         }
-        private void PreOrderRecursive(NodeArbol? current, List<int> elements)
+        private void PreOrderRecursive(NodeArbol<T>? current, Lista<T> elements)
         {
             if (current == null) return;
 
@@ -114,7 +115,7 @@ namespace EstructuraDeDatos.DynamicStructure
         {
             PostOrderRecursive(Root);
         }
-        private void PostOrderRecursive(NodeArbol? current)
+        private void PostOrderRecursive(NodeArbol<T>? current)
         {
             if (current == null) return;
 
@@ -123,17 +124,17 @@ namespace EstructuraDeDatos.DynamicStructure
             Console.Write(current.Data); // Raiz
         }
 
-        public Lista<int> PorNivel()
+        public Lista<T> PorNivel()
         {
-            Lista<int> elements = new Lista<int>();
+            Lista<T> elements = new Lista<T>();
             if (!IsEmpty)
             {
-                Cola<NodeArbol> queue = new Cola<NodeArbol>();
+                Cola<NodeArbol<T>> queue = new Cola<NodeArbol<T>>();
                 queue.EnQueue(Root!);
 
                 while (queue.Count > 0)
                 {
-                    NodeArbol temp = queue.DeQueue();
+                    NodeArbol<T> temp = queue.DeQueue();
 
                     if (temp.Left != null)
                     {
@@ -158,7 +159,7 @@ namespace EstructuraDeDatos.DynamicStructure
 
             return result;
         }
-        private void InOrderRecursive(NodeArbol? current, ref string result)
+        private void InOrderRecursive(NodeArbol<T>? current, ref string result)
         {
             if (current == null) return;
 
@@ -167,12 +168,12 @@ namespace EstructuraDeDatos.DynamicStructure
             InOrderRecursive(current.Right, ref result);
         }
 
-        public IEnumerator<int> GetEnumerator()
+        public IEnumerator<T> GetEnumerator()
         {
             if (!IsEmpty)
             {
-                Pila<NodeArbol> stack = new Pila<NodeArbol>();
-                NodeArbol temp = Root!;
+                Pila<NodeArbol<T>> stack = new Pila<NodeArbol<T>>();
+                NodeArbol<T> temp = Root!;
                 while (temp != null || stack.Count > 0)
                 {
                     while(temp != null)
